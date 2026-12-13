@@ -1,0 +1,15 @@
+{
+  "name": "kurdish-receipt-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One fictional sale as receipts in Badini, Sorani, Arabic and English, with the right-to-left bug and its fix.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node render.mjs && node --test",
+    "render": "node render.mjs",
+    "test": "node --test",
+    "font": "node check-font.mjs"
+  }
+}

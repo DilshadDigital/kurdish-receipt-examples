@@ -1,0 +1,62 @@
+/* FIX 3: ship a font that has every Kurdish letter, and load it from your own files. */
+@font-face {
+  font-family: Receipt;
+  src: url(fonts/Vazirmatn-Regular.ttf);
+}
+@font-face {
+  font-family: Receipt;
+  src: url(fonts/Vazirmatn-Bold.ttf);
+  font-weight: 700;
+}
+
+/* The broken version: the same font limited to the Arabic alphabet, so it behaves like an Arabic-only font. */
+@font-face {
+  font-family: "Arabic only";
+  src: url(fonts/Vazirmatn-Regular.ttf);
+  unicode-range: U+0000-0671, U+2000-2BFF;
+}
+@font-face {
+  font-family: "Arabic only";
+  src: url(fonts/Vazirmatn-Bold.ttf);
+  font-weight: 700;
+  unicode-range: U+0000-0671, U+2000-2BFF;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { background: #fff; color: #000; font-family: Receipt; line-height: 1.55; }
+html.broken { font-family: "Arabic only", "Times New Roman", serif; }
+
+bdi { white-space: nowrap; }
+h1 { font-size: 1.35em; line-height: 1.35; }
+h2 { font-size: 1.05em; font-weight: 400; }
+.sample { font-size: .85em; border: 1px dashed; padding: .1em .6em; width: fit-content; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: start; font-weight: 700; }
+small { display: block; font-size: .85em; }
+.totals p { display: flex; justify-content: space-between; gap: 1em; }
+.totals .total, .totals .due { font-weight: 700; font-size: 1.15em; }
+footer { text-align: center; }
+
+/* 80 mm roll: 72 mm is the usual printable width, so leave 4 mm each side. Black only, no greys. */
+.thermal body { width: 80mm; padding: 4mm; font-size: 12px; }
+.thermal header { display: grid; justify-items: center; text-align: center; gap: 1mm; }
+.thermal .meta, .thermal .totals, .thermal footer { border-top: 1px dashed; margin-top: 3mm; padding-top: 2mm; }
+.thermal table { margin-top: 3mm; border-top: 1px dashed; }
+.thermal tr { display: grid; grid-template-columns: 1fr 2fr 2fr; border-bottom: 1px dotted; padding: 1.5mm 0; }
+.thermal td, .thermal th { padding: 0; }
+.thermal tr > :first-child { grid-column: 1 / -1; font-weight: 700; }
+.thermal small { font-weight: 400; }
+
+.a4 body { width: 210mm; min-height: 296mm; padding: 18mm; font-size: 14px; }
+.a4 header { border-bottom: 2px solid; padding-bottom: 5mm; }
+.a4 h1 { font-size: 1.9em; margin-top: 4mm; }
+.a4 .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 10mm; margin: 6mm 0 10mm; }
+.a4 th, .a4 td { padding: 3mm 2mm; border-bottom: 1px solid #bbb; vertical-align: top; }
+.a4 thead th { border-bottom: 1px solid #000; }
+.a4 .name { width: 52%; }
+.a4 .qty, .a4 .price, .a4 .amount { white-space: nowrap; }
+.a4 .totals { width: 50%; margin-inline-start: auto; margin-top: 8mm; }
+.a4 .totals p { padding: 1.2mm 2mm; }
+.a4 .totals .total, .a4 .totals .due { border-top: 1px solid; }
+.a4 footer { margin-top: 16mm; }

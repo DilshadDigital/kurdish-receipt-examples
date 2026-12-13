@@ -1,0 +1,16 @@
+{
+  "note": "Fictional sale. The shop, customer, phone number, products, prices and exchange rate are invented.",
+  "receiptNo": "000123-T1",
+  "date": "2026-01-15",
+  "phone": "+964 750 000 0000",
+  "iqdPerUsd": 1500,
+  "discountPercent": 5,
+  "paidUsdCents": 5000,
+  "paidIqd": 60000,
+  "items": [
+    { "name": "floodlight", "sku": "100W-LED/IP66", "qty": 2, "priceIqd": 28000 },
+    { "name": "drillBits", "sku": "13-HSS/DR-25", "qty": 1, "priceIqd": 22500 },
+    { "name": "cable", "sku": "3X2.5-CU/50M", "qty": 1, "priceIqd": 96000 },
+    { "name": "handle", "sku": "7045-BK", "qty": 3, "priceIqd": 8500 }
+  ]
+}
